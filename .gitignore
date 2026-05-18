@@ -1,0 +1,5 @@
+node_modules/
+lib/face-api.js/
+lib/html2canvas/
+.DS_Store
+*.log

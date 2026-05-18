@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面相大师 · 观相识人</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 视图 1: 介绍页 -->
+  <section id="view-intro" class="view active">
+    <div class="container">
+      <div class="chinese-border top"></div>
+      <div class="logo-wrapper">
+        <img src="assets/logo.png" alt="面相大师" class="logo">
+      </div>
+      <h1 class="app-title">面相大师 · 观相识人</h1>
+      <p class="app-subtitle">基于《麻衣神相》《柳庄相法》《冰鉴》等古籍</p>
+      <div class="features">
+        <div class="feature-item">性格特质分析</div>
+        <div class="feature-item">感情姻缘解读</div>
+        <div class="feature-item">事业发展指引</div>
+        <div class="feature-item">健康提示建议</div>
+      </div>
+      <button id="btn-upload" class="btn-primary">上传照片</button>
+      <div class="chinese-border bottom"></div>
+    </div>
+  </section>
+
+  <!-- 视图 2: 上传页 -->
+  <section id="view-upload" class="view">
+    <div class="container">
+      <div class="chinese-border top"></div>
+      <h2>上传照片</h2>
+      <p class="upload-tip">清晰的正面照片效果更佳</p>
+      <div class="upload-area" id="upload-area">
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <div class="upload-placeholder">
+          <div class="upload-icon">📷</div>
+          <p>点击选择照片</p>
+          <p class="upload-subtip">或拍照上传</p>
+        </div>
+        <img id="preview-image" class="preview-image" hidden>
+      </div>
+      <div class="upload-buttons">
+        <button id="btn-select-photo" class="btn-secondary">从相册选择</button>
+        <button id="btn-take-photo" class="btn-secondary">拍照</button>
+      </div>
+      <button id="btn-start-analysis" class="btn-primary" disabled>启动分析</button>
+      <div class="chinese-border bottom"></div>
+    </div>
+  </section>
+
+  <!-- 视图 3: 等待页 -->
+  <section id="view-waiting" class="view">
+    <div class="container">
+      <div class="chinese-border top"></div>
+      <div class="waiting-animation">
+        <div class="face-outline"></div>
+        <div class="scanning-line"></div>
+      </div>
+      <h2>正在分析面相</h2>
+      <p class="waiting-text">请稍候...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="chinese-border bottom"></div>
+    </div>
+  </section>
+
+  <!-- 视图 4: 付费页 -->
+  <section id="view-payment" class="view">
+    <div class="container">
+      <div class="chinese-border top"></div>
+      <h2>解锁完整结果</h2>
+      <p class="payment-tip">扫码支付 ¥1 解锁查看</p>
+      <div class="payment-box">
+        <img src="assets/wechat-pay.png" alt="微信赞赏码" class="wechat-qr">
+      </div>
+      <button id="btn-unlock" class="btn-primary">已完成付款</button>
+      <p class="payment-note">点击按钮后即可查看完整分析结果</p>
+      <div class="chinese-border bottom"></div>
+    </div>
+  </section>
+
+  <!-- 视图 5: 结果页 -->
+  <section id="view-result" class="view">
+    <div class="container">
+      <div class="chinese-border top"></div>
+      <h2>面相分析结果</h2>
+      <div id="result-image-container" class="result-image-wrapper">
+        <canvas id="result-canvas"></canvas>
+      </div>
+      <div id="result-content" class="result-content">
+        <div class="result-section" data-dimension="personality">
+          <h3>【性格特质】<span class="stars" id="stars-personality"></span></h3>
+          <p class="ancient-quote" id="quote-personality"></p>
+          <p class="analysis-text" id="text-personality"></p>
+        </div>
+        <div class="result-section" data-dimension="love">
+          <h3>【感情姻缘】<span class="stars" id="stars-love"></span></h3>
+          <p class="ancient-quote" id="quote-love"></p>
+          <p class="analysis-text" id="text-love"></p>
+        </div>
+        <div class="result-section" data-dimension="career">
+          <h3>【事业发展】<span class="stars" id="stars-career"></span></h3>
+          <p class="ancient-quote" id="quote-career"></p>
+          <p class="analysis-text" id="text-career"></p>
+        </div>
+        <div class="result-section" data-dimension="health">
+          <h3>【健康提示】<span class="stars" id="stars-health"></span></h3>
+          <p class="ancient-quote" id="quote-health"></p>
+          <p class="analysis-text" id="text-health"></p>
+        </div>
+        <div class="result-section" data-dimension="advice">
+          <h3>【人生建议】<span class="stars" id="stars-advice"></span></h3>
+          <p class="ancient-quote" id="quote-advice"></p>
+          <p class="analysis-text" id="text-advice"></p>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button id="btn-save-image" class="btn-secondary">保存图片</button>
+        <button id="btn-restart" class="btn-secondary">重新分析</button>
+      </div>
+      <div class="chinese-border bottom"></div>
+    </div>
+  </section>
+
+  <script src="lib/face-api.js/face-api.min.js"></script>
+  <script src="lib/html2canvas/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

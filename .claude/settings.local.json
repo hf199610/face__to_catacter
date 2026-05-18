@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"d:/cluaecode/face__to_catacter/docs/superpowers/specs\")",
+      "Bash(mkdir -p docs/superpowers/plans lib assets)",
+      "Skill(superpowers:executing-plans)",
+      "Skill(superpowers:executing-plans:*)",
+      "Skill(superpowers:using-git-worktrees)",
+      "Skill(superpowers:using-git-worktrees:*)",
+      "Bash(curl -L -o \"d:/cluaecode/face__to_catacter/lib/face-api.js/face-api.min.js\" \"https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js\")"
+    ],
+    "additionalDirectories": [
+      "d:\\cluaecode\\face__to_catacter\\docs\\superpowers",
+      "D:\\cluaecode\\face__to_catacter\\docs\\superpowers"
+    ]
+  }
+}
